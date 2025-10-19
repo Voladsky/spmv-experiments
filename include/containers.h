@@ -12,17 +12,19 @@ struct Triplet {
 
 class SparseMatrix {
 public:
+    SparseMatrix() {}
     SparseMatrix(size_t rows, size_t cols) : rows_(rows), cols_(cols) {}
     void add(Triplet t);
+    size_t get_nnz() const { return data_.size(); }
     const std::vector<Triplet>& elements() const;
 private:
-    size_t rows_, cols_, nnz_;
+    size_t rows_, cols_;
     std::vector<Triplet> data_;
 };
 
 class DenseVector {
 public:
-    DenseVector(size_t size): data_(size) {}
+    DenseVector(size_t size = 0): data_(size) {}
     DenseVector(std::initializer_list<double> elements) : data_(elements) {}
     const double& operator[](size_t i) const;
     double& operator[](size_t i);

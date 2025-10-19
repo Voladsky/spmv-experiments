@@ -26,14 +26,31 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
+FetchContent_Declare(
+  googlebenchmark
+  URL https://github.com/google/benchmark/archive/refs/tags/v1.8.0.zip
+)
+set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+
+FetchContent_MakeAvailable(googletest googlebenchmark)
+
 enable_testing()
 
 file(GLOB_RECURSE TEST_SOURCES "tests/*.cc")
 add_executable(tests ${TEST_SOURCES})
-target_link_libraries(tests
+target_link_libraries(tests PRIVATE
         GTest::gtest_main
         spmv-lib
 )
 target_include_directories(tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 include(GoogleTest)
 gtest_discover_tests(tests)
+
+file(GLOB_RECURSE BENCH_SOURCES "benchmark/*.cc")
+add_executable(benchmarks ${BENCH_SOURCES})
+target_link_libraries(benchmarks PRIVATE
+        spmv-lib
+        benchmark::benchmark
+)
+target_include_directories(benchmarks PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
