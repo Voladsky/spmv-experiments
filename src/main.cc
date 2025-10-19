@@ -1,7 +1,6 @@
 #include <iostream>
-#include "test.h"
 
 int main() {
-    sayhello();
+    std::cout << "Hello world" << std::endl;
     return 0;
 }
