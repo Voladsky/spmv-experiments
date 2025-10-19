@@ -79,7 +79,12 @@ BENCHMARK_REGISTER_F(SpMVFixture, BM_SpMV_Only)
     ->Args({512, 10})
     ->Args({1024, 1})
     ->Args({1024, 5})
-    ->Args({1024, 10})
+    ->Args({2048, 1})
+    ->Args({4096, 1})
+    ->Args({8192, 1})
+    ->Args({16384, 1})
+    ->Args({32768, 1})
+    ->Args({65536, 1})
     ->Unit(benchmark::kMillisecond);
 
 BENCHMARK_MAIN();
